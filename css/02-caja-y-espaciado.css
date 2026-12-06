@@ -1,0 +1,68 @@
+/* =====================================================================
+   02 - MODELO DE CAJA Y ESPACIADO
+   Toda etiqueta es una caja: contenido > padding > border > margin.
+   ===================================================================== */
+
+/* ===================== COPIA DESDE AQUI ===================== */
+
+/* Reset basico recomendado (Bootstrap ya lo trae, util sin framework) */
+*, *::before, *::after { box-sizing: border-box; }
+
+.caja {
+  width: 300px;            /* ancho del contenido (+ padding y borde si no usas border-box) */
+  max-width: 100%;         /* nunca se sale de su contenedor (responsive) */
+  height: auto;
+  min-height: 200px;
+
+  padding: 20px;           /* espacio INTERNO (todos los lados) */
+  padding: 10px 20px;      /* vertical | horizontal */
+  padding: 5px 10px 15px 20px; /* arriba | derecha | abajo | izquierda (sentido reloj) */
+
+  margin: 20px auto;       /* espacio EXTERNO; auto en los lados = centrar horizontal */
+  margin-bottom: 30px;
+
+  border: 1px solid #ccc;  /* grosor | tipo | color */
+  border-radius: 12px;     /* esquinas redondeadas (50% = circulo) */
+
+  box-shadow: 0 4px 12px rgba(0,0,0,.15); /* x | y | difuminado | color */
+  overflow: hidden;        /* recorta lo que sobresale (hidden | auto | scroll | visible) */
+}
+
+/* Circulo (imagen de perfil) */
+.avatar {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  object-fit: cover;       /* la imagen llena la caja sin deformarse */
+}
+
+/* Unidades utiles */
+.unidades {
+  width: 50%;              /* % del padre */
+  font-size: 1.2rem;       /* rem: relativo al tamano base (16px) */
+  height: 50vh;            /* vh: % de la altura de la ventana */
+  padding: 1em;            /* em: relativo al tamano de fuente del elemento */
+}
+
+/* ===================== HASTA AQUI ===================== */
+
+/* =====================================================================
+   GLOSARIO
+   =====================================================================
+   width / height     Ancho y alto del contenido.
+   max-width          Limite maximo; con 100% evita desbordes en movil.
+   min-height         Alto minimo (el contenido puede crecer).
+   padding            Espacio entre el contenido y el borde.
+   margin             Espacio entre el borde y los demas elementos.
+   margin: 0 auto     Centra un bloque con ancho definido.
+   border             Atajo: grosor, estilo (solid/dashed/dotted), color.
+   border-radius      Redondea esquinas.
+   box-shadow         Sombra: x y blur color (+ inset para interna).
+   box-sizing: border-box  El width INCLUYE padding y borde (mas facil de calcular).
+   overflow           Que pasa con lo que no cabe en la caja.
+   object-fit         Como se ajusta una imagen: cover (llena y recorta), contain (se ve completa).
+   Unidades:  px fijo | % del padre | rem tamano base | em tamano del elemento
+              vw/vh % del ancho/alto de la pantalla.
+
+   Equivalencia Bootstrap:  p-3 = padding 1rem | m-3 = margin 1rem | mx-auto = centrar
+                            rounded = border-radius | shadow = box-shadow
+   ===================================================================== */

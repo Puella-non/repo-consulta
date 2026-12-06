@@ -1,0 +1,54 @@
+<!--
+=====================================================================
+ 00 - COMO ENLAZAR TU CSS CON BOOTSTRAP
+ Regla de oro: Bootstrap PRIMERO, tu CSS DESPUES.
+ Si tu CSS va antes, Bootstrap pisa tus estilos.
+=====================================================================
+-->
+
+<!-- ===================== COPIA DESDE AQUI ===================== -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi pagina</title>
+
+  <!-- 1) Bootstrap CSS (primero) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- 2) Tu CSS (despues, para poder sobrescribir) -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Opcion rapida: CSS dentro del mismo HTML (tambien despues de Bootstrap) -->
+  <style>
+    .mi-clase { color: tomato; }
+  </style>
+</head>
+<body>
+
+  <h1 class="mi-clase">Hola</h1>
+
+  <!-- Bootstrap JS bundle: al final del body (necesario para navbar, modal, carrusel...) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+<!-- ===================== HASTA AQUI ===================== -->
+
+<!--
+=====================================================================
+ GLOSARIO
+=====================================================================
+ <link rel="stylesheet" href="...">  Carga un archivo CSS externo.
+     rel="stylesheet"  indica que el archivo es una hoja de estilos.
+     href              ruta del archivo (relativa o URL).
+ <style>...</style>   CSS escrito dentro del HTML (va en el <head>).
+ style="..."          CSS en linea, solo afecta a ese elemento. Evitalo:
+                      tiene mas prioridad y es dificil de mantener.
+ Orden de prioridad (de menor a mayor):
+     CSS de Bootstrap < tu CSS (despues) < style="" en linea < !important
+ Si tu estilo "no funciona": 1) revisa el orden de los <link>,
+     2) revisa la ruta href (F12 > pestana Network),
+     3) revisa que el selector coincida con la clase del HTML.
+=====================================================================
+-->

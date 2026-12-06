@@ -1,0 +1,79 @@
+/* =====================================================================
+   08 - VARIABLES CSS Y COMO SOBRESCRIBIR BOOTSTRAP
+   ===================================================================== */
+
+/* ===================== COPIA DESDE AQUI ===================== */
+
+/* Tus variables: defines una vez, usas en todo el archivo */
+:root {
+  --color-principal: #0d6efd;
+  --color-secundario: #6c757d;
+  --color-acento: #ff6b35;
+  --fondo: #f8f9fa;
+  --radio: 12px;
+  --sombra: 0 4px 12px rgba(0,0,0,.12);
+}
+
+.boton-mio {
+  background: var(--color-principal);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  color: var(--fondo, white);       /* segundo valor = respaldo si no existe */
+}
+
+/* Cambiar los colores de Bootstrap 5.3 con SUS variables (forma recomendada) */
+:root {
+  --bs-primary: #6f42c1;            /* color "primary" */
+  --bs-primary-rgb: 111, 66, 193;   /* necesario para fondos/bordes con transparencia */
+  --bs-body-font-family: 'Poppins', sans-serif;
+  --bs-body-bg: #fdfdfd;
+  --bs-border-radius: .75rem;
+}
+
+/* OJO: .btn-primary y .bg-primary usan variables propias; para el boton: */
+.btn-primary {
+  --bs-btn-bg: #6f42c1;
+  --bs-btn-border-color: #6f42c1;
+  --bs-btn-hover-bg: #5a32a3;
+  --bs-btn-hover-border-color: #5a32a3;
+  --bs-btn-active-bg: #4c2a8a;
+}
+
+/* Sobrescribir un componente concreto: se mas especifico que Bootstrap */
+.navbar.navbar-dark { background-color: #1a1a2e !important; }
+.card .card-title   { font-weight: 700; }
+
+/* Crear tu PROPIA clase de color al estilo Bootstrap */
+.bg-acento   { background-color: var(--color-acento) !important; }
+.text-acento { color: var(--color-acento) !important; }
+.btn-acento  {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--color-acento);
+  --bs-btn-border-color: var(--color-acento);
+  --bs-btn-hover-bg: #e55a28;
+  --bs-btn-hover-border-color: #e55a28;
+}
+
+/* Variables por componente (ejemplo: cambiar alto del navbar) */
+.navbar { --bs-navbar-padding-y: 1rem; }
+
+/* ===================== HASTA AQUI ===================== */
+
+/* =====================================================================
+   GLOSARIO
+   =====================================================================
+   :root              Elemento raiz (<html>); las variables ahi valen para toda la pagina.
+   --nombre: valor    Declara una variable (siempre empieza con --).
+   var(--nombre)      Usa la variable. var(--x, respaldo) usa respaldo si no existe.
+   --bs-*             Variables internas de Bootstrap 5.3 (puedes redefinirlas).
+   --bs-primary-rgb   Version "r, g, b" del color, usada con transparencias.
+   --bs-btn-*         Variables de los botones (bg, color, border, hover, active).
+   !important         Necesario a veces porque las utilidades de Bootstrap
+                      (bg-*, text-*) ya lo usan.
+
+   PASOS cuando Bootstrap "no te hace caso":
+     1) Tu CSS esta DESPUES del link de Bootstrap?
+     2) Inspecciona (F12) y mira que regla gana (aparece tachada la perdedora).
+     3) Aumenta la especificidad (.navbar .nav-link) o redefine la variable --bs-*.
+     4) Ultimo recurso: !important.
+   ===================================================================== */

@@ -1,0 +1,90 @@
+/* =====================================================================
+   06 - POSICION, Z-INDEX, DISPLAY Y VISIBILIDAD
+   ===================================================================== */
+
+/* ===================== COPIA DESDE AQUI ===================== */
+
+/* Patron mas comun: padre relative + hijo absolute */
+.padre { position: relative; }
+.insignia {                   /* badge en la esquina superior derecha */
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+}
+
+/* Cubrir todo el padre (overlay sobre una imagen) */
+.overlay {
+  position: absolute;
+  inset: 0;                   /* atajo de top/right/bottom/left: 0 */
+  background: rgba(0,0,0,.5);
+  display: flex; align-items: center; justify-content: center;
+  color: white;
+}
+
+/* Centrar con absolute (clasico) */
+.centro-abs {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Menu fijo arriba */
+.menu-fijo {
+  position: fixed;            /* se queda al hacer scroll */
+  top: 0; left: 0; width: 100%;
+  z-index: 1000;
+}
+/* OJO: un elemento fixed sale del flujo, agrega padding-top al body */
+body { padding-top: 70px; }
+
+/* Se pega arriba al llegar con el scroll */
+.pegajoso { position: sticky; top: 0; }
+
+/* Boton flotante (WhatsApp, subir) */
+.flotante {
+  position: fixed;
+  bottom: 20px; right: 20px;
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  z-index: 999;
+}
+
+/* Display */
+.bloque     { display: block; }          /* ocupa toda la linea */
+.en-linea   { display: inline; }         /* fluye con el texto */
+.en-bloque  { display: inline-block; }   /* en linea pero acepta width/height */
+.oculto     { display: none; }           /* desaparece y NO ocupa espacio */
+.invisible  { visibility: hidden; }      /* desaparece pero SI ocupa espacio */
+
+/* Ocultar solo en movil / solo en escritorio */
+@media (max-width: 767.98px) { .solo-escritorio { display: none; } }
+@media (min-width: 768px)    { .solo-movil      { display: none; } }
+
+/* Transformaciones */
+.girar   { transform: rotate(15deg); }
+.agrandar{ transform: scale(1.1); }
+.mover   { transform: translateY(-5px); }
+
+/* ===================== HASTA AQUI ===================== */
+
+/* =====================================================================
+   GLOSARIO
+   =====================================================================
+   position: static     Normal (por defecto).
+   position: relative   Normal, pero sirve de referencia para los absolute hijos.
+   position: absolute   Se posiciona respecto al ancestro con position (relative).
+   position: fixed      Se posiciona respecto a la ventana; no se mueve con scroll.
+   position: sticky     Normal hasta el scroll y luego se "pega".
+   top/right/bottom/left  Desplazamiento (solo funciona si position no es static).
+   inset: 0             Atajo para los 4 lados en 0.
+   z-index              Capa: mayor numero = mas arriba (necesita position).
+   display: none        Oculta sin reservar espacio.
+   visibility: hidden   Oculta reservando espacio.
+   transform            translate (mover), rotate (girar), scale (escalar).
+   @media               Aplica reglas segun el tamano de pantalla (ver 07).
+
+   Equivalencia Bootstrap:  position-relative | position-absolute top-0 end-0
+                            fixed-top | sticky-top | d-none d-md-block | z-1
+                            top-50 start-50 translate-middle
+   ===================================================================== */

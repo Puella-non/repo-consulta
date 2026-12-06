@@ -1,0 +1,79 @@
+/* =====================================================================
+   01 - SELECTORES Y ESPECIFICIDAD
+   Para que sirve: decidir A QUE elementos se aplica un estilo.
+   ===================================================================== */
+
+/* ===================== COPIA DESDE AQUI ===================== */
+
+/* Por etiqueta */
+p { line-height: 1.6; }
+
+/* Por clase (lo mas usado) -> <div class="tarjeta"> */
+.tarjeta { border-radius: 12px; }
+
+/* Por id (unico en la pagina) -> <div id="portada"> */
+#portada { min-height: 100vh; }
+
+/* Varios a la vez (coma) */
+h1, h2, h3 { font-weight: 700; }
+
+/* Descendiente: cualquier <a> dentro de .menu */
+.menu a { text-decoration: none; }
+
+/* Hijo directo: solo los <li> hijos inmediatos de .menu */
+.menu > li { list-style: none; }
+
+/* Dos clases en el MISMO elemento (sin espacio) -> <div class="card destacada"> */
+.card.destacada { border: 2px solid gold; }
+
+/* Hermano inmediato: el <p> justo despues de un <h2> */
+h2 + p { margin-top: 0; }
+
+/* Por atributo */
+input[type="email"] { border-color: steelblue; }
+a[target="_blank"]::after { content: " ↗"; }
+
+/* Pseudo-clases (estados) */
+.btn-mio:hover  { opacity: .85; }
+.btn-mio:focus  { outline: 3px solid orange; }
+li:first-child  { font-weight: bold; }
+li:last-child   { border-bottom: 0; }
+li:nth-child(odd)  { background: #f5f5f5; }   /* filas impares */
+li:nth-child(2n)   { background: #eaeaea; }   /* filas pares */
+input:invalid   { border-color: red; }
+input:valid     { border-color: green; }
+
+/* Pseudo-elementos (partes virtuales) */
+.titulo::before { content: "★ "; }
+p::first-letter { font-size: 2em; }
+
+/* Sobrescribir Bootstrap cuando no te hace caso:
+   1) mas especifico  */
+.navbar .navbar-brand { font-size: 1.6rem; }
+/*   2) ultimo recurso (evitalo) */
+.texto-rojo { color: red !important; }
+
+/* ===================== HASTA AQUI ===================== */
+
+/* =====================================================================
+   GLOSARIO
+   =====================================================================
+   .clase       Se aplica a todo elemento con class="clase".
+   #id          Se aplica al elemento con id="id" (solo uno por pagina).
+   a b          Descendiente: b en cualquier nivel dentro de a.
+   a > b        Hijo directo: b justo dentro de a.
+   a, b         Agrupa: aplica el mismo estilo a ambos.
+   a.b          Mismo elemento con ambas clases (sin espacio).
+   a + b        Hermano inmediato siguiente.
+   [attr="x"]   Elementos cuyo atributo vale x.
+   :hover       Cuando el mouse esta encima.
+   :focus       Cuando el elemento tiene el foco (teclado/clic).
+   :nth-child(n) Elige por posicion: odd, even, 2n, 3...
+   :valid / :invalid  Estado de validacion nativa de un input.
+   ::before / ::after  Insertan contenido virtual (requieren content).
+   !important   Fuerza la regla por encima de todo. Usalo al final.
+
+   ESPECIFICIDAD (quien gana si dos reglas chocan):
+     etiqueta (p)  <  clase (.x)  <  id (#x)  <  style="" en linea  <  !important
+     Si empatan, gana la que esta MAS ABAJO en el archivo.
+   ===================================================================== */

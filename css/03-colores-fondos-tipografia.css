@@ -1,0 +1,91 @@
+/* =====================================================================
+   03 - COLORES, FONDOS Y TIPOGRAFIA
+   ===================================================================== */
+
+/* ===================== COPIA DESDE AQUI ===================== */
+
+/* Fuente de Google Fonts: agrega antes en el <head> del HTML:
+   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">  */
+body {
+  font-family: 'Poppins', Arial, sans-serif;  /* si falla la primera, usa la siguiente */
+  font-size: 1rem;
+  color: #333;
+  background-color: #f8f9fa;
+}
+
+/* Colores: formas de escribirlos */
+.colores {
+  color: red;                       /* nombre */
+  color: #ff5733;                   /* hexadecimal */
+  color: rgb(255, 87, 51);          /* rojo, verde, azul */
+  color: rgba(255, 87, 51, .5);     /* con transparencia (0 a 1) */
+  color: hsl(11, 100%, 60%);        /* tono, saturacion, luz */
+}
+
+/* Texto */
+.texto {
+  font-weight: 700;                 /* 400 normal, 700 negrita */
+  font-style: italic;
+  text-align: center;               /* left | center | right | justify */
+  text-transform: uppercase;        /* uppercase | lowercase | capitalize */
+  text-decoration: underline;       /* none quita subrayado de enlaces */
+  letter-spacing: 1px;              /* espacio entre letras */
+  line-height: 1.6;                 /* alto de linea (sin unidad) */
+  text-shadow: 1px 1px 3px rgba(0,0,0,.3);
+}
+
+/* Fondo con imagen (hero) */
+.hero {
+  background-image: url("https://picsum.photos/1200/600");
+  background-size: cover;           /* llena todo el contenedor */
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 60vh;
+  color: white;
+}
+
+/* Capa oscura sobre la imagen para que el texto se lea */
+.hero-oscuro {
+  background-image:
+    linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.55)),
+    url("https://picsum.photos/1200/600");
+  background-size: cover;
+  background-position: center;
+}
+
+/* Degradados */
+.degradado   { background: linear-gradient(135deg, #667eea, #764ba2); }
+.degradado-r { background: radial-gradient(circle, #fff, #ccc); }
+
+/* Texto con degradado */
+.texto-degradado {
+  background: linear-gradient(90deg, #ff512f, #dd2476);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Opacidad */
+.semi { opacity: .6; }
+
+/* ===================== HASTA AQUI ===================== */
+
+/* =====================================================================
+   GLOSARIO
+   =====================================================================
+   color              Color del TEXTO.
+   background-color   Color de fondo.
+   font-family        Lista de fuentes por prioridad; termina con sans-serif o serif.
+   font-weight        Grosor de la letra.
+   text-align         Alineacion horizontal del texto.
+   line-height        Separacion entre lineas (1.5-1.7 se lee bien).
+   background-image   url("...") o gradiente.
+   background-size    cover (cubre todo, recorta) | contain (cabe completa).
+   background-position Punto de anclaje de la imagen (center, top...).
+   linear-gradient(angulo, color1, color2)  Degradado en linea.
+   rgba / hsla        Colores con canal alpha (transparencia).
+   opacity            Transparencia de TODO el elemento (incluido su contenido).
+
+   Equivalencia Bootstrap:  text-center | fw-bold | text-uppercase | text-white
+                            bg-primary | bg-light | text-muted | lh-lg | fs-1..6
+   ===================================================================== */

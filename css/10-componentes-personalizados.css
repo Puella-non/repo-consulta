@@ -1,0 +1,84 @@
+/* =====================================================================
+   10 - COMPONENTES PERSONALIZADOS (para usar JUNTO con Bootstrap)
+   Cada bloque indica el HTML al que se aplica.
+   ===================================================================== */
+
+/* ===================== COPIA DESDE AQUI ===================== */
+
+/* --- HERO con imagen y capa oscura ---------------------------------
+   <section class="hero-mio d-flex align-items-center text-white">
+     <div class="container"><h1>Titulo</h1></div>
+   </section>                                                          */
+.hero-mio {
+  min-height: 80vh;
+  background:
+    linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.55)),
+    url("https://picsum.photos/1600/900") center / cover no-repeat;
+}
+
+/* --- CARD con imagen y efecto hover ---------------------------------
+   <div class="card card-mia"> <img class="card-img-top" ...> ... </div> */
+.card-mia { border: 0; border-radius: 16px; overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,.1); transition: .3s; }
+.card-mia:hover { transform: translateY(-6px); box-shadow: 0 14px 28px rgba(0,0,0,.18); }
+.card-mia .card-img-top { height: 200px; object-fit: cover; }
+
+/* --- NAVBAR con enlace activo y hover -------------------------------
+   <nav class="navbar navbar-expand-lg navbar-dark bg-dark"> ...       */
+.navbar .nav-link { position: relative; transition: color .2s; }
+.navbar .nav-link:hover,
+.navbar .nav-link.active { color: #ffc107 !important; }
+
+/* --- BOTON redondeado tipo "pastilla" -------------------------------
+   <a class="btn btn-primary boton-pastilla">                          */
+.boton-pastilla { border-radius: 50px; padding: .6rem 2rem; font-weight: 600; }
+
+/* --- FORMULARIO: foco personalizado ---------------------------------
+   <input class="form-control">                                        */
+.form-control:focus, .form-select:focus {
+  border-color: #6f42c1;
+  box-shadow: 0 0 0 .25rem rgba(111,66,193,.25);
+}
+
+/* --- CARRUSEL con altura fija ---------------------------------------
+   <div class="carousel slide"> ... <img class="d-block w-100"> ...    */
+.carousel-item img { height: 450px; object-fit: cover; }
+@media (max-width: 767.98px) { .carousel-item img { height: 250px; } }
+
+/* --- FOOTER oscuro con enlaces claros -------------------------------
+   <footer class="footer-mio text-center py-4">                        */
+.footer-mio { background: #1a1a2e; color: #bbb; }
+.footer-mio a { color: #bbb; text-decoration: none; }
+.footer-mio a:hover { color: #fff; }
+
+/* --- TABLA con filas cebra y hover propios --------------------------
+   <table class="table tabla-mia">                                     */
+.tabla-mia thead { background: #212529; color: #fff; }
+.tabla-mia tbody tr:hover { background: #eef3ff; }
+
+/* --- INSIGNIA / ETIQUETA --------------------------------------------
+   <span class="etiqueta">Nuevo</span>                                 */
+.etiqueta { display: inline-block; background: #ff6b35; color: #fff;
+            font-size: .75rem; padding: .2rem .7rem; border-radius: 50px; }
+
+/* --- SECCION con titulo y linea decorativa --------------------------
+   <h2 class="titulo-seccion">Servicios</h2>                           */
+.titulo-seccion { position: relative; padding-bottom: .6rem; margin-bottom: 2rem; }
+.titulo-seccion::after { content: ""; position: absolute; left: 0; bottom: 0;
+                         width: 60px; height: 4px; background: #0d6efd; border-radius: 2px; }
+
+/* ===================== HASTA AQUI ===================== */
+
+/* =====================================================================
+   GLOSARIO
+   =====================================================================
+   background: color / tamano ...    Atajo: "url(...) center / cover no-repeat".
+   .card-img-top + object-fit: cover Imagenes del mismo alto sin deformarse.
+   .nav-link.active                  Enlace de la pagina actual (clase de Bootstrap).
+   .form-control:focus               Estado de foco de inputs Bootstrap; el halo es box-shadow.
+   .carousel-item img                Imagenes del carrusel (fija el alto para que no salten).
+   min-height: 80vh                  80% del alto de la pantalla.
+   rgba(r,g,b,alpha)                 Color con transparencia.
+   Estrategia: usa clases Bootstrap para estructura (container, row, col, d-flex)
+               y tu CSS solo para el aspecto (colores, sombras, efectos).
+   ===================================================================== */

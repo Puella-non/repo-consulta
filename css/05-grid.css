@@ -1,0 +1,72 @@
+/* =====================================================================
+   05 - CSS GRID (alinear en DOS dimensiones: filas y columnas)
+   Se aplica al PADRE. Ideal para galerias y layouts de pagina.
+   ===================================================================== */
+
+/* ===================== COPIA DESDE AQUI ===================== */
+
+/* 3 columnas iguales */
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);  /* 1fr = una fraccion del espacio */
+  gap: 16px;
+}
+
+/* Responsive SIN media queries: tantas columnas como quepan (min 250px) */
+.galeria-auto {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+/* Layout de pagina: sidebar + contenido */
+.pagina {
+  display: grid;
+  grid-template-columns: 250px 1fr;       /* fijo | resto */
+  grid-template-rows: auto 1fr auto;      /* header | contenido | footer */
+  grid-template-areas:
+    "header  header"
+    "sidebar main"
+    "footer  footer";
+  min-height: 100vh;
+}
+.pagina header  { grid-area: header; }
+.pagina aside   { grid-area: sidebar; }
+.pagina main    { grid-area: main; }
+.pagina footer  { grid-area: footer; }
+
+/* Un elemento que ocupa varias columnas/filas */
+.destacado { grid-column: span 2; grid-row: span 2; }
+
+/* Centrar contenido dentro de cada celda */
+.centrado { display: grid; place-items: center; }
+
+/* En movil, una sola columna */
+@media (max-width: 768px) {
+  .galeria { grid-template-columns: 1fr; }
+  .pagina  { grid-template-columns: 1fr;
+             grid-template-areas: "header" "main" "sidebar" "footer"; }
+}
+
+/* ===================== HASTA AQUI ===================== */
+
+/* =====================================================================
+   GLOSARIO
+   =====================================================================
+   display: grid            Activa la cuadricula.
+   grid-template-columns    Define columnas. repeat(3, 1fr) = 3 iguales.
+   fr                       Fraccion del espacio libre.
+   minmax(min, max)         Tamano entre un minimo y un maximo.
+   auto-fit / auto-fill     Crea tantas columnas como quepan.
+   gap                      Separacion entre celdas.
+   grid-template-areas      Dibuja el layout con nombres.
+   grid-area                Asigna un hijo a una zona con nombre.
+   grid-column: span 2      El elemento ocupa 2 columnas.
+   place-items: center      Centra el contenido de las celdas (horizontal y vertical).
+
+   FLEX vs GRID:  Flex = una linea (menus, botones, centrar).
+                  Grid = filas Y columnas (galerias, layouts de pagina).
+
+   Equivalencia Bootstrap: container > row > col-md-4 (grid de 12 columnas)
+                           row-cols-1 row-cols-md-3 g-4
+   ===================================================================== */

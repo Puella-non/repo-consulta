@@ -1,0 +1,90 @@
+/* =====================================================================
+   09 - HOVER, TRANSICIONES Y ANIMACIONES
+   ===================================================================== */
+
+/* ===================== COPIA DESDE AQUI ===================== */
+
+/* TRANSICION: suaviza el cambio entre dos estados.
+   Se escribe en el estado NORMAL (no en el :hover). */
+.card-hover {
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.card-hover:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(0,0,0,.2);
+}
+
+/* Boton con efecto */
+.boton-efecto {
+  background: #0d6efd; color: #fff; border: 0;
+  padding: .6rem 1.4rem; border-radius: 8px;
+  transition: background .25s, transform .15s;
+  cursor: pointer;
+}
+.boton-efecto:hover  { background: #0b5ed7; }
+.boton-efecto:active { transform: scale(.96); }
+
+/* Zoom en imagen dentro de un recuadro */
+.zoom { overflow: hidden; }
+.zoom img { transition: transform .5s; width: 100%; }
+.zoom:hover img { transform: scale(1.1); }
+
+/* Subrayado animado en enlaces */
+.enlace-animado { position: relative; text-decoration: none; }
+.enlace-animado::after {
+  content: ""; position: absolute; left: 0; bottom: -2px;
+  width: 0; height: 2px; background: currentColor;
+  transition: width .3s;
+}
+.enlace-animado:hover::after { width: 100%; }
+
+/* ANIMACION: define pasos con @keyframes y luego se usa con animation */
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.aparece { animation: aparecer .8s ease forwards; }
+
+@keyframes latido {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.15); }
+}
+.latido { animation: latido 1.2s infinite; }
+
+@keyframes girar { to { transform: rotate(360deg); } }
+.cargando {                          /* spinner simple */
+  width: 40px; height: 40px;
+  border: 4px solid #ddd; border-top-color: #0d6efd;
+  border-radius: 50%;
+  animation: girar 1s linear infinite;
+}
+
+/* Scroll suave al hacer clic en enlaces #ancla */
+html { scroll-behavior: smooth; }
+
+/* Respeta a quien desactiva animaciones */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+/* ===================== HASTA AQUI ===================== */
+
+/* =====================================================================
+   GLOSARIO
+   =====================================================================
+   transition: propiedad duracion curva [retraso]
+       propiedad: all | transform | background ...
+       duracion:  .3s (segundos) o 300ms
+       curva:     ease | linear | ease-in | ease-out | ease-in-out
+   :hover / :active   Mouse encima / mientras se hace clic.
+   transform          translate | scale | rotate (no mueve el resto de elementos).
+   @keyframes nombre  Define la animacion por pasos (from/to o 0%..100%).
+   animation: nombre duracion curva [repeticion]
+       infinite = se repite siempre | forwards = se queda en el estado final
+   cursor: pointer    Manita al pasar por encima.
+   scroll-behavior    smooth = desplazamiento suave a los #anclas.
+   content: ""        Obligatorio en ::before / ::after para que existan.
+
+   Equivalencia Bootstrap: spinner-border | placeholder-glow | fade | collapse
+                           (animan con data-bs-*; para efectos propios usa este archivo)
+   ===================================================================== */

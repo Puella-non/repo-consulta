@@ -1,0 +1,64 @@
+/* =====================================================================
+   07 - MEDIA QUERIES (hacer la pagina responsive)
+   Cambian estilos segun el ancho de la pantalla.
+   Requiere en el HTML: <meta name="viewport" content="width=device-width, initial-scale=1">
+   ===================================================================== */
+
+/* ===================== COPIA DESDE AQUI ===================== */
+
+/* Puntos de corte IGUALES a los de Bootstrap 5
+   xs <576 | sm >=576 | md >=768 | lg >=992 | xl >=1200 | xxl >=1400 */
+
+/* ENFOQUE MOVIL PRIMERO: estilo base = movil, y se amplia hacia arriba */
+.tarjeta { width: 100%; padding: 1rem; }
+
+@media (min-width: 576px)  { .tarjeta { width: 90%; } }          /* sm  */
+@media (min-width: 768px)  { .tarjeta { width: 48%; } }          /* md: tablet */
+@media (min-width: 992px)  { .tarjeta { width: 31%; } }          /* lg: escritorio */
+@media (min-width: 1200px) { .tarjeta { width: 23%; } }          /* xl  */
+
+/* ENFOQUE ESCRITORIO PRIMERO: se reduce hacia abajo */
+@media (max-width: 991.98px) { .menu { display: none; } }
+@media (max-width: 767.98px) { .titulo { font-size: 1.5rem; } }
+
+/* Rango (entre dos anchos) */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .solo-tablet { display: block; }
+}
+
+/* Orientacion */
+@media (orientation: landscape) { .hero { min-height: 100vh; } }
+
+/* Imprimir */
+@media print { .navbar, footer { display: none; } }
+
+/* Modo oscuro del sistema */
+@media (prefers-color-scheme: dark) {
+  body { background: #121212; color: #eee; }
+}
+
+/* Tipografia fluida sin media queries (min, ideal, max) */
+h1 { font-size: clamp(1.8rem, 5vw, 3.5rem); }
+
+/* Imagenes responsive */
+img { max-width: 100%; height: auto; }
+
+/* ===================== HASTA AQUI ===================== */
+
+/* =====================================================================
+   GLOSARIO
+   =====================================================================
+   @media (...)         Bloque que solo se aplica si se cumple la condicion.
+   min-width: 768px     Aplica desde 768px hacia ARRIBA (movil primero).
+   max-width: 767.98px  Aplica desde 767.98px hacia ABAJO.
+   orientation          portrait (vertical) | landscape (horizontal).
+   prefers-color-scheme Detecta modo claro/oscuro del dispositivo.
+   clamp(min, ideal, max)  Valor que crece con la pantalla entre dos limites.
+   viewport             Meta tag que hace que el movil use su ancho real.
+   .98px                Evita que se solapen dos rangos en el mismo pixel.
+
+   Como probar: F12 > icono de movil (Ctrl+Shift+M) y arrastra el ancho.
+
+   Equivalencia Bootstrap: col-12 col-md-6 col-lg-4 | d-none d-md-block
+                           fs-4 fs-md-2 (no existe: usa media query propia)
+   ===================================================================== */

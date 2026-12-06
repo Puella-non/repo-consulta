@@ -1,0 +1,67 @@
+/* =====================================================================
+   04 - FLEXBOX (alinear en UNA dimension: fila o columna)
+   Se aplica al PADRE (contenedor); los hijos se acomodan solos.
+   ===================================================================== */
+
+/* ===================== COPIA DESDE AQUI ===================== */
+
+.contenedor {
+  display: flex;
+  flex-direction: row;            /* row (fila) | column (columna) */
+  justify-content: space-between; /* eje PRINCIPAL: start | center | end | space-between | space-around | space-evenly */
+  align-items: center;            /* eje CRUZADO: stretch | start | center | end */
+  flex-wrap: wrap;                /* permite pasar a otra linea */
+  gap: 16px;                      /* separacion entre hijos */
+}
+
+/* Centrar TODO (horizontal y vertical) */
+.centrar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* Barra de navegacion: logo a la izquierda, enlaces a la derecha */
+.barra {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+}
+
+/* Hijos */
+.hijo-crece   { flex: 1; }            /* ocupa el espacio sobrante */
+.hijo-fijo    { flex: 0 0 200px; }    /* ancho fijo, no crece ni se encoge */
+.hijo-derecha { margin-left: auto; }  /* empuja este hijo al extremo derecho */
+.hijo-primero { order: -1; }          /* cambia el orden visual */
+
+/* Footer pegado abajo aunque haya poco contenido */
+body { min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; }
+
+/* Tarjetas que se reparten y bajan de linea */
+.fila-cards { display: flex; flex-wrap: wrap; gap: 20px; }
+.fila-cards > .card { flex: 1 1 280px; }  /* crece, se encoge, base 280px */
+
+/* ===================== HASTA AQUI ===================== */
+
+/* =====================================================================
+   GLOSARIO
+   =====================================================================
+   display: flex      Convierte al elemento en contenedor flexible.
+   flex-direction     Direccion del eje principal (row = horizontal, column = vertical).
+   justify-content    Reparte los hijos a lo largo del eje PRINCIPAL.
+   align-items        Alinea los hijos en el eje CRUZADO.
+   flex-wrap          wrap = los hijos bajan de linea si no caben.
+   gap                Espacio entre hijos (no necesita margenes).
+   flex: 1            Atajo de grow/shrink/basis: ocupa el espacio disponible.
+   flex: grow shrink basis   grow = cuanto crece, shrink = cuanto se encoge, basis = tamano inicial.
+   order              Cambia el orden visual de los hijos.
+   margin-left: auto  Empuja un hijo al extremo.
+   TRUCO: si cambias a column, justify-content y align-items se "invierten".
+
+   Equivalencia Bootstrap:
+     d-flex | flex-column | justify-content-center / between / end
+     align-items-center | flex-wrap | gap-3 | flex-fill | ms-auto | order-1
+   ===================================================================== */
