@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Texto listas imagenes enlaces</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container py-4">
+
+<!-- ###################################################################
+     SECCION 1: TEXTO, LISTAS, ENLACES E IMAGENES EN HTML
+     ################################################################### -->
+<h2 class="h5 bg-dark text-white p-2">1. Etiquetas HTML basicas</h2>
+
+<!-- ===== COPIA DESDE AQUI ===== -->
+<h1>Titulo 1</h1>
+<h2>Titulo 2</h2>
+<p>Parrafo con <strong>negrita</strong>, <em>cursiva</em>, <u>subrayado</u>, <mark>resaltado</mark>, <small>pequeno</small>, H<sub>2</sub>O y x<sup>2</sup>.</p>
+<blockquote>Una cita larga.</blockquote>
+<code>codigo en linea</code>
+<pre>Texto
+   preformateado</pre>
+<hr>
+
+<!-- Enlaces -->
+<a href="https://example.com" target="_blank" rel="noopener">Enlace externo</a> |
+<a href="pagina2.html">Otra pagina</a> |
+<a href="#seccion">Ancla en la misma pagina</a> |
+<a href="mailto:correo@mail.com">Correo</a> |
+<a href="tel:+573001234567">Llamar</a>
+
+<!-- Imagenes -->
+<img src="https://picsum.photos/300/150" alt="Descripcion de la imagen" width="300">
+
+<figure>
+  <img src="https://picsum.photos/300/150" alt="Imagen con pie">
+  <figcaption>Pie de foto</figcaption>
+</figure>
+
+<!-- Listas -->
+<ul>
+  <li>Sin orden</li>
+  <li>Elemento</li>
+</ul>
+<ol>
+  <li>Con orden</li>
+  <li>Elemento</li>
+</ol>
+<dl>
+  <dt>Termino</dt>
+  <dd>Definicion</dd>
+</dl>
+
+<!-- Multimedia -->
+<video controls width="300"><source src="video.mp4" type="video/mp4"></video>
+<audio controls><source src="audio.mp3" type="audio/mpeg"></audio>
+<iframe width="300" height="170" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Video" allowfullscreen></iframe>
+
+<!-- Acordeon nativo sin JS -->
+<details><summary>Ver mas</summary><p>Contenido oculto.</p></details>
+<!-- ===== HASTA AQUI ===== -->
+
+<hr class="my-5">
+
+<!-- ###################################################################
+     SECCION 2: TEXTO E IMAGENES CON BOOTSTRAP
+     ################################################################### -->
+<h2 class="h5 bg-dark text-white p-2">2. Texto e imagenes con Bootstrap</h2>
+
+<!-- ===== COPIA DESDE AQUI ===== -->
+<h1 class="display-4">Titulo gigante</h1>
+<p class="lead">Parrafo destacado.</p>
+<p class="text-center text-primary fw-bold fs-4 text-uppercase">Texto centrado, azul, negrita, grande</p>
+<p class="text-muted text-truncate" style="max-width:200px">Texto muy largo que se corta con puntos suspensivos</p>
+<p class="bg-warning p-2 rounded">Fondo de color con padding y bordes redondeados</p>
+
+<!-- Imagenes -->
+<img src="https://picsum.photos/600/300" class="img-fluid rounded" alt="Responsive con esquinas redondeadas">
+<img src="https://picsum.photos/id/1025/150/150" class="rounded-circle" alt="Circular">
+<img src="https://picsum.photos/id/1025/150/150" class="img-thumbnail" alt="Con marco">
+<!-- Contenedor con proporcion fija (video 16:9) -->
+<div class="ratio ratio-16x9">
+  <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Video" allowfullscreen></iframe>
+</div>
+<!-- ===== HASTA AQUI ===== -->
+
+<!--
+=====================================================================
+ GLOSARIO - TEXTO, LISTAS, IMAGENES, ENLACES
+=====================================================================
+ HTML
+ <h1>-<h6> ......... Titulos por jerarquia.            <p> ......... Parrafo.
+ <strong> / <b> .... Negrita (strong tiene significado).  <em> / <i> ... Cursiva.
+ <u> ............... Subrayado.   <mark> ... Resaltado.   <small> ... Texto pequeno.
+ <sub> / <sup> ..... Subindice / superindice.     <del> ... Tachado.   <ins> ... Insertado.
+ <blockquote> ...... Cita larga.   <code> ... Codigo en linea.   <pre> ... Respeta espacios y saltos.
+ <br> .............. Salto de linea.   <hr> ... Linea horizontal.
+ <ul> / <ol> / <li>  Lista sin orden (vinetas) / ordenada (numeros) / elemento.
+ <dl> <dt> <dd> .... Lista de definiciones.
+ <a href> .......... Enlace. href puede ser: URL, archivo, #ancla, mailto:, tel:
+   target="_blank" . Abre en pestana nueva (agregar rel="noopener").
+   download ........ Descarga el archivo en vez de abrirlo.
+ <img src alt width height>  Imagen. alt es obligatorio. loading="lazy" carga diferida.
+ <figure>/<figcaption>  Imagen con pie de foto.
+ <video controls> .. controls muestra botones. Otros: autoplay muted loop poster="x.jpg"
+ <audio controls> .. Audio.
+ <iframe src> ...... Incrusta otra pagina (YouTube, Google Maps). Tambien: allowfullscreen.
+ <details>/<summary> Bloque desplegable nativo.
+ &copy; &nbsp; &lt; &gt; &amp;  Entidades: copyright, espacio duro, <, >, &
+
+ BOOTSTRAP - TEXTO
+ .display-1 a .display-6  Titulos enormes.   .h1 a .h6 ... Apariencia de h1-h6 en cualquier etiqueta.
+ .lead ............. Parrafo destacado.
+ .fs-1 a .fs-6 ..... Tamano de fuente (1 = el mas grande).
+ .fw-bold|semibold|normal|light  Peso.     .fst-italic ... Cursiva.
+ .text-start|center|end ......... Alineacion.   .text-md-center ... solo desde md.
+ .text-uppercase|lowercase|capitalize  Mayusculas, minusculas, primera letra.
+ .text-{color} ..... Color de texto (primary, danger, muted, white...).
+ .text-truncate .... Corta con ... (necesita ancho limitado).
+ .text-decoration-none  Quita el subrayado de enlaces.
+ .bg-{color} ....... Color de fondo.   .bg-opacity-50 ... Transparencia del fondo.
+ .lh-1 | .lh-lg .... Interlineado.
+
+ BOOTSTRAP - IMAGENES Y BORDES
+ .img-fluid ........ Responsive (max-width:100%; height:auto).
+ .img-thumbnail .... Marco de miniatura.
+ .rounded .......... Esquinas redondeadas.  .rounded-circle ... Circulo.  .rounded-pill ... Pildora.
+ .rounded-0 ........ Sin redondeo.  .rounded-top|bottom|start|end ... Solo un lado.
+ .border / .border-0 / .border-primary / .border-2 ... Bordes.
+ .shadow-sm / .shadow / .shadow-lg ... Sombras.
+ .ratio .ratio-16x9|4x3|1x1 ... Contenedor con proporcion fija (videos e iframes).
+ .object-fit-cover|contain ... Como se ajusta la imagen dentro de su caja.
+ .float-start|end .. Imagen flotando (el texto la rodea).  .clearfix ... Limpia flotados.
+ .mx-auto .d-block . Centra una imagen (img necesita display bloque).
+ .visually-hidden .. Oculto visualmente pero accesible.   .position-relative|absolute|fixed-top|sticky-top  Posicion.
+=====================================================================
+-->
+</div>
+
+<!-- Bootstrap JS (necesario para navbar, carrusel, modal, acordeon, tabs) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formulario</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container py-4">
+
+<!-- ###################################################################
+     SECCION 1: FORMULARIO HTML BASICO (sin estilos ni validacion)
+     ################################################################### -->
+<h2 class="h5 bg-dark text-white p-2">1. Formulario HTML basico</h2>
+
+<!-- ===== COPIA DESDE AQUI ===== -->
+<form action="#" method="post">
+  <label for="nombre">Nombre:</label>
+  <input type="text" id="nombre" name="nombre" placeholder="Tu nombre">
+  <br>
+
+  <label for="email">Correo:</label>
+  <input type="email" id="email" name="email">
+  <br>
+
+  <label for="clave">Contrasena:</label>
+  <input type="password" id="clave" name="clave">
+  <br>
+
+  <label for="pais">Pais:</label>
+  <select id="pais" name="pais">
+    <option value="">Selecciona...</option>
+    <option value="co">Colombia</option>
+    <option value="mx">Mexico</option>
+  </select>
+  <br>
+
+  <p>Genero:</p>
+  <input type="radio" id="m" name="genero" value="m"> <label for="m">Masculino</label>
+  <input type="radio" id="f" name="genero" value="f"> <label for="f">Femenino</label>
+  <br>
+
+  <p>Intereses:</p>
+  <input type="checkbox" id="i1" name="intereses" value="web"> <label for="i1">Web</label>
+  <input type="checkbox" id="i2" name="intereses" value="movil"> <label for="i2">Movil</label>
+  <br>
+
+  <label for="msg">Mensaje:</label><br>
+  <textarea id="msg" name="msg" rows="4" cols="40"></textarea>
+  <br>
+
+  <button type="submit">Enviar</button>
+  <button type="reset">Limpiar</button>
+</form>
+<!-- ===== HASTA AQUI ===== -->
+
+<hr class="my-5">
+
+<!-- ###################################################################
+     SECCION 2: EL MISMO FORMULARIO CON VALIDACION NATIVA (HTML5)
+     El navegador valida solo al hacer clic en "Enviar". No necesita JavaScript.
+     ################################################################### -->
+<h2 class="h5 bg-dark text-white p-2">2. Formulario HTML con validacion nativa</h2>
+
+<!-- ===== COPIA DESDE AQUI ===== -->
+<form action="#" method="post">
+  <label for="nombre2">Nombre (obligatorio, 2 a 40 letras):</label>
+  <input type="text" id="nombre2" name="nombre" placeholder="Tu nombre"
+         required minlength="2" maxlength="40">
+  <br>
+
+  <label for="email2">Correo (obligatorio, formato email):</label>
+  <input type="email" id="email2" name="email" required>
+  <br>
+
+  <label for="clave2">Contrasena (minimo 8):</label>
+  <input type="password" id="clave2" name="clave" required minlength="8">
+  <br>
+
+  <label for="edad2">Edad (18 a 99):</label>
+  <input type="number" id="edad2" name="edad" min="18" max="99" required>
+  <br>
+
+  <label for="tel2">Telefono (10 digitos):</label>
+  <input type="tel" id="tel2" name="tel" pattern="[0-9]{10}" title="Escribe 10 numeros" required>
+  <br>
+
+  <label for="web2">Sitio web:</label>
+  <input type="url" id="web2" name="web" placeholder="https://...">
+  <br>
+
+  <label for="fecha2">Fecha de nacimiento:</label>
+  <input type="date" id="fecha2" name="fecha" max="2008-12-31">
+  <br>
+
+  <label for="pais2">Pais (obligatorio):</label>
+  <select id="pais2" name="pais" required>
+    <option value="">Selecciona...</option>   <!-- value vacio = invalido -->
+    <option value="co">Colombia</option>
+    <option value="mx">Mexico</option>
+  </select>
+  <br>
+
+  <p>Genero (obligatorio: basta "required" en UN radio del grupo):</p>
+  <input type="radio" id="m2" name="genero" value="m" required> <label for="m2">Masculino</label>
+  <input type="radio" id="f2" name="genero" value="f"> <label for="f2">Femenino</label>
+  <br>
+
+  <label for="msg2">Mensaje (max 200):</label><br>
+  <textarea id="msg2" name="msg" rows="4" cols="40" maxlength="200" required></textarea>
+  <br>
+
+  <input type="checkbox" id="terminos2" name="terminos" required>
+  <label for="terminos2">Acepto los terminos</label>
+  <br><br>
+
+  <button type="submit">Enviar</button>
+</form>
+
+<!-- Estilo opcional: resalta en rojo/verde SOLO despues de que el usuario interactua -->
+<style>
+  input:user-invalid, select:user-invalid, textarea:user-invalid { border: 2px solid red; }
+  input:user-valid,   select:user-valid,   textarea:user-valid   { border: 2px solid green; }
+</style>
+<!-- ===== HASTA AQUI ===== -->
+
+<hr class="my-5">
+
+<!-- ###################################################################
+     SECCION 3: FORMULARIO CON BOOTSTRAP + VALIDACION VISUAL DE BOOTSTRAP
+     ################################################################### -->
+<h2 class="h5 bg-dark text-white p-2">3. Formulario Bootstrap con validacion</h2>
+
+<!-- ===== COPIA DESDE AQUI ===== -->
+<form class="needs-validation" novalidate style="max-width:600px">
+
+  <div class="mb-3">
+    <label for="nombre3" class="form-label">Nombre</label>
+    <input type="text" class="form-control" id="nombre3" required minlength="2">
+    <div class="invalid-feedback">Escribe tu nombre (minimo 2 letras).</div>
+    <div class="valid-feedback">Se ve bien.</div>
+  </div>
+
+  <div class="mb-3">
+    <label for="email3" class="form-label">Correo</label>
+    <input type="email" class="form-control" id="email3" required>
+    <div class="form-text">Nunca compartiremos tu correo.</div>
+    <div class="invalid-feedback">Correo no valido.</div>
+  </div>
+
+  <!-- Input group: simbolo pegado al input -->
+  <div class="input-group mb-3">
+    <span class="input-group-text">@</span>
+    <input type="text" class="form-control" placeholder="Usuario" required>
+  </div>
+
+  <!-- Dos columnas desde md -->
+  <div class="row g-3 mb-3">
+    <div class="col-md-6">
+      <label for="clave3" class="form-label">Contrasena</label>
+      <input type="password" class="form-control" id="clave3" required minlength="8">
+      <div class="invalid-feedback">Minimo 8 caracteres.</div>
+    </div>
+    <div class="col-md-6">
+      <label for="pais3" class="form-label">Pais</label>
+      <select class="form-select" id="pais3" required>
+        <option value="">Selecciona...</option>
+        <option>Colombia</option>
+        <option>Mexico</option>
+      </select>
+      <div class="invalid-feedback">Elige un pais.</div>
+    </div>
+  </div>
+
+  <!-- Label flotante -->
+  <div class="form-floating mb-3">
+    <input type="tel" class="form-control" id="tel3" placeholder="Telefono" pattern="[0-9]{10}">
+    <label for="tel3">Telefono</label>
+  </div>
+
+  <!-- Radios en linea -->
+  <div class="mb-3">
+    <div class="form-check form-check-inline">
+      <input class="form-check-input" type="radio" name="g3" id="ga" required>
+      <label class="form-check-label" for="ga">Opcion A</label>
+    </div>
+    <div class="form-check form-check-inline">
+      <input class="form-check-input" type="radio" name="g3" id="gb">
+      <label class="form-check-label" for="gb">Opcion B</label>
+    </div>
+  </div>
+
+  <!-- Interruptor -->
+  <div class="form-check form-switch mb-3">
+    <input class="form-check-input" type="checkbox" id="news3">
+    <label class="form-check-label" for="news3">Recibir noticias</label>
+  </div>
+
+  <textarea class="form-control mb-3" rows="3" placeholder="Mensaje" required></textarea>
+
+  <div class="form-check mb-3">
+    <input class="form-check-input" type="checkbox" id="terms3" required>
+    <label class="form-check-label" for="terms3">Acepto los terminos</label>
+    <div class="invalid-feedback">Debes aceptar.</div>
+  </div>
+
+  <button class="btn btn-primary w-100" type="submit">Enviar</button>
+</form>
+
+<script>
+  // Activa la validacion visual de Bootstrap en todos los formularios con .needs-validation
+  document.querySelectorAll('.needs-validation').forEach(form => {
+    form.addEventListener('submit', e => {
+      if (!form.checkValidity()) {      // si algo es invalido...
+        e.preventDefault();             // ...no envia el formulario
+        e.stopPropagation();
+      }
+      form.classList.add('was-validated');  // muestra los colores rojo/verde
+    });
+  });
+</script>
+<!-- ===== HASTA AQUI ===== -->
+
+<!--
+=====================================================================
+ GLOSARIO - FORMULARIOS
+=====================================================================
+ ETIQUETAS
+ <form> ........... Contenedor del formulario.
+   action ......... URL donde se envian los datos (# = misma pagina).
+   method ......... "get" (datos en la URL, para busquedas) o "post" (datos ocultos, para registros/login).
+   novalidate ..... Desactiva la validacion nativa del navegador (se usa cuando validas con JS/Bootstrap).
+ <label for="x"> .. Texto de un campo. "for" debe ser IGUAL al id del input. Al hacer clic enfoca el input.
+ <input> .......... Campo de entrada. Su comportamiento depende de "type".
+ <select> ......... Lista desplegable. Contiene <option value="x">Texto</option>.
+ <textarea> ....... Texto de varias lineas. rows = alto en filas, cols = ancho en caracteres.
+ <button> ......... Boton. type="submit" envia, type="reset" limpia, type="button" no hace nada solo.
+ <fieldset>/<legend> Agrupa campos relacionados con un titulo.
+
+ TIPOS DE INPUT (atributo type)
+ text ............. Texto corto.            email ........ Valida formato correo.
+ password ......... Oculta lo escrito.      number ....... Solo numeros (usa min, max, step).
+ tel .............. Telefono (teclado numerico en movil).   url ......... Valida que sea URL.
+ date ............. Selector de fecha.      time ......... Hora.          color ... Selector de color.
+ file ............. Subir archivo (multiple para varios).    range ....... Barra deslizante.
+ radio ............ Elegir UNA opcion. Mismo name = mismo grupo.
+ checkbox ......... Marcar varias opciones.   hidden ...... Dato oculto.   search ... Buscador.
+
+ ATRIBUTOS COMUNES
+ id ............... Identificador unico (lo usa el label).
+ name ............. Nombre con el que viaja el dato al enviar. SIN name el dato NO se envia.
+ value ............ Valor del campo (en radio/checkbox/option es lo que se envia).
+ placeholder ...... Texto de ayuda que desaparece al escribir (no reemplaza al label).
+ checked .......... Radio o checkbox marcado por defecto.
+ selected ......... Option elegida por defecto.
+ disabled ......... Campo deshabilitado (no se envia).
+ readonly ......... Solo lectura (si se envia).
+ autofocus ........ Se enfoca al cargar.
+ autocomplete ..... on/off, permite al navegador sugerir valores.
+ multiple ......... En select o file, permite varias selecciones.
+
+ VALIDACION NATIVA
+ required ......... Campo obligatorio.
+ minlength/maxlength ... Largo minimo/maximo de texto.
+ min / max ........ Valor minimo/maximo (number, date).
+ step ............. Salto permitido en number (ej. 0.01).
+ pattern .......... Expresion regular que debe cumplir. Ej: [0-9]{10} = 10 digitos. [A-Za-z]+ = solo letras.
+ title ............ Mensaje que explica el formato cuando falla el pattern.
+ :invalid / :valid  Pseudo-clases CSS para dar estilo. :user-invalid solo tras interactuar.
+ checkValidity() .. Metodo JS: devuelve true si el formulario es valido.
+ reportValidity() . Metodo JS: valida y muestra los mensajes nativos.
+
+ CLASES BOOTSTRAP
+ .form-control .... Estilo para input, textarea y email/password/etc. Ocupa 100% del ancho.
+ .form-label ...... Estilo para label.
+ .form-select ..... Estilo para select.
+ .form-text ....... Texto de ayuda pequeno bajo el campo.
+ .form-check ...... Contenedor de checkbox/radio. Con .form-check-input y .form-check-label.
+ .form-check-inline Pone varios checks/radios en la misma linea.
+ .form-switch ..... Convierte un checkbox en interruptor.
+ .form-floating ... Label que flota dentro del input (el input necesita placeholder, y el label va DESPUES).
+ .input-group ..... Pega texto/iconos/botones al input. Con .input-group-text.
+ .form-control-lg / -sm  Tamano grande / pequeno.
+ .form-range ...... Estilo para input type="range".
+ .needs-validation . Marca el formulario para validar con JS.
+ .was-validated ... Se agrega con JS al enviar; muestra los colores de valido/invalido.
+ .is-valid / .is-invalid  Forzar el estado de un campo manualmente.
+ .valid-feedback / .invalid-feedback  Mensaje que aparece segun el estado.
+ .mb-3 ............ Margen inferior, separa campos.
+ .row .g-3 .col-md-6  Grid para poner campos en columnas.
+=====================================================================
+-->
+</div>
+
+<!-- Bootstrap JS (necesario para navbar, carrusel, modal, acordeon, tabs) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

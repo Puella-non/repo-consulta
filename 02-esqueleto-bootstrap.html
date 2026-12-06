@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<!-- ESQUELETO BOOTSTRAP 5.3: copia todo este archivo y empieza a trabajar -->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Titulo de la pagina</title>
+
+  <!-- 1) Bootstrap CSS: SIEMPRE en el head -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Iconos opcionales: <i class="bi bi-house"></i> -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- AQUI VA TU CONTENIDO (navbar, secciones, footer) -->
+  <div class="container py-4">
+    <h1>Hola Bootstrap</h1>
+    <p class="lead">Si ves esto con estilo, Bootstrap esta funcionando.</p>
+    <button class="btn btn-primary">Boton</button>
+  </div>
+
+  <!-- 2) Bootstrap JS: SIEMPRE al final del body (incluye Popper) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+<!--
+=====================================================================
+ GLOSARIO - ESQUELETO BOOTSTRAP
+=====================================================================
+ CSS bootstrap.min.css ... Estilos de todos los componentes y utilidades. Sin el, nada se ve con estilo.
+ JS bootstrap.bundle.min.js ... Comportamiento de navbar movil, carrusel, modal, acordeon, tabs, dropdown.
+                  "bundle" ya incluye Popper (necesario para dropdowns y tooltips). Sin este script
+                  esos componentes se ven pero NO funcionan.
+ Iconos (bootstrap-icons) ... Opcional. Uso: <i class="bi bi-nombre"></i>. Nombres en icons.getbootstrap.com
+
+ CONTENEDORES
+ .container ........... Ancho fijo centrado que cambia segun la pantalla (576, 720, 960, 1140, 1320 px).
+ .container-fluid ..... 100% del ancho siempre.
+ .container-md ........ 100% hasta md, y ancho fijo desde md.
+
+ CLASES DE EJEMPLO USADAS
+ .py-4 ................ Padding vertical (arriba y abajo) nivel 4.
+ .lead ................ Parrafo destacado, mas grande.
+ .btn .btn-primary .... Boton azul. Siempre se combina .btn + .btn-{color}.
+
+ VERSION DE BOOTSTRAP: si cambias el numero 5.3.3 del enlace, cambia la version.
+ Las clases de este repo son de Bootstrap 5 (NO funcionan en Bootstrap 4: ahi era data-toggle, ml-, mr-).
+=====================================================================
+-->

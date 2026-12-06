@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carrusel</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container py-4">
+
+<!-- ###################################################################
+     SECCION 1: CARRUSEL BASICO (solo imagenes, con flechas)
+     ################################################################### -->
+<h2 class="h5 bg-dark text-white p-2">1. Carrusel basico</h2>
+
+<!-- ===== COPIA DESDE AQUI ===== -->
+<div id="carrusel1" class="carousel slide">
+  <div class="carousel-inner">
+    <div class="carousel-item active">   <!-- solo UN item lleva "active" -->
+      <img src="https://picsum.photos/id/10/1200/500" class="d-block w-100" alt="Slide 1">
+    </div>
+    <div class="carousel-item">
+      <img src="https://picsum.photos/id/20/1200/500" class="d-block w-100" alt="Slide 2">
+    </div>
+    <div class="carousel-item">
+      <img src="https://picsum.photos/id/30/1200/500" class="d-block w-100" alt="Slide 3">
+    </div>
+  </div>
+
+  <button class="carousel-control-prev" type="button" data-bs-target="#carrusel1" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+    <span class="visually-hidden">Anterior</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carrusel1" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+    <span class="visually-hidden">Siguiente</span>
+  </button>
+</div>
+<!-- ===== HASTA AQUI ===== -->
+
+<hr class="my-5">
+
+<!-- ###################################################################
+     SECCION 2: CARRUSEL COMPLETO (autoplay, indicadores, textos, fade)
+     ################################################################### -->
+<h2 class="h5 bg-dark text-white p-2">2. Carrusel completo</h2>
+
+<!-- ===== COPIA DESDE AQUI ===== -->
+<!-- carousel-fade: cambia con desvanecido en lugar de deslizar (opcional) -->
+<div id="carrusel2" class="carousel slide carousel-fade" data-bs-ride="carousel">
+
+  <!-- Indicadores (puntitos). data-bs-slide-to = numero de slide empezando en 0 -->
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#carrusel2" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+    <button type="button" data-bs-target="#carrusel2" data-bs-slide-to="1" aria-label="Slide 2"></button>
+    <button type="button" data-bs-target="#carrusel2" data-bs-slide-to="2" aria-label="Slide 3"></button>
+  </div>
+
+  <div class="carousel-inner">
+    <!-- data-bs-interval = milisegundos que dura cada slide -->
+    <div class="carousel-item active" data-bs-interval="4000">
+      <img src="https://picsum.photos/id/10/1200/500" class="d-block w-100" alt="Slide 1">
+      <div class="carousel-caption d-none d-md-block">
+        <h5>Primer titulo</h5>
+        <p>Descripcion breve del primer slide.</p>
+      </div>
+    </div>
+    <div class="carousel-item" data-bs-interval="2000">
+      <img src="https://picsum.photos/id/20/1200/500" class="d-block w-100" alt="Slide 2">
+      <div class="carousel-caption d-none d-md-block"><h5>Segundo titulo</h5></div>
+    </div>
+    <div class="carousel-item">
+      <img src="https://picsum.photos/id/30/1200/500" class="d-block w-100" alt="Slide 3">
+    </div>
+  </div>
+
+  <button class="carousel-control-prev" type="button" data-bs-target="#carrusel2" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span><span class="visually-hidden">Anterior</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carrusel2" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span><span class="visually-hidden">Siguiente</span>
+  </button>
+</div>
+<!-- ===== HASTA AQUI ===== -->
+
+<!--
+=====================================================================
+ GLOSARIO - CARRUSEL
+=====================================================================
+ .carousel ............... Clase base del carrusel.
+ .slide .................. Activa la animacion de deslizamiento.
+ .carousel-fade .......... Cambia deslizamiento por desvanecido.
+ .carousel-dark .......... Flechas e indicadores oscuros (para imagenes claras).
+ id="carrusel1" .......... OBLIGATORIO y unico. Los botones lo usan para encontrar el carrusel.
+ data-bs-ride="carousel" . Arranca solo al cargar. Sin esto, solo avanza con flechas/puntos.
+ data-bs-interval="ms" ... Tiempo entre slides (en .carousel o en un .carousel-item). 5000 por defecto.
+ data-bs-pause="hover" ... Pausa al pasar el mouse (por defecto). "false" para que nunca pause.
+ data-bs-wrap="false" .... No vuelve al primero al llegar al final.
+ data-bs-touch="false" ... Desactiva el deslizado con el dedo.
+ .carousel-inner ......... Contenedor de los slides.
+ .carousel-item .......... Cada slide. El PRIMERO debe llevar tambien .active (si no, no se ve nada).
+ .d-block .w-100 ......... En el img: display bloque y 100% de ancho (evita huecos y ajusta al contenedor).
+ .carousel-caption ....... Texto superpuesto sobre la imagen.
+ .d-none .d-md-block ..... Oculta el texto en movil y lo muestra desde md (recomendado).
+ .carousel-indicators .... Contenedor de los puntitos.
+ data-bs-slide-to="n" .... Va directo al slide n (empieza en 0).
+ .carousel-control-prev / -next  Botones de flecha. data-bs-slide="prev" o "next".
+ .carousel-control-prev-icon / -next-icon  Los iconos de flecha.
+ .visually-hidden ........ Oculta el texto visualmente pero lo deja para lectores de pantalla.
+ Control por JavaScript:
+   const c = new bootstrap.Carousel('#carrusel1'); c.next(); c.prev(); c.pause(); c.cycle();
+ Imagenes de distinto tamano: ponles altura fija con style="height:400px" y la clase .object-fit-cover.
+ Errores comunes: olvidar .active · id distinto en data-bs-target · no incluir el JS bundle.
+=====================================================================
+-->
+</div>
+
+<!-- Bootstrap JS (necesario para navbar, carrusel, modal, acordeon, tabs) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
